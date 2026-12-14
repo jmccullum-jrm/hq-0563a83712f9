@@ -47,7 +47,7 @@ const NAV_GROUPS = [
   await page.waitForFunction(() => (document.getElementById('root')?.children.length || 0) > 0, null, { timeout: 60000 });
   await page.waitForTimeout(500);
   const clickByText = async (label, insideAside) => page.evaluate(({ label, insideAside }) => {
-    const scope = insideAside ? document.querySelectorAll('aside nav button') : document.querySelectorAll('main button, section button');
+    const scope = insideAside ? document.querySelectorAll('[data-nav="primary"] button') : document.querySelectorAll('main button, section button');
     // Count badges are concatenated onto labels ("Money40"); strip trailing digits.
     const el = Array.from(scope).find((n) => (n.textContent || '').trim().replace(/\d+$/, '').trim() === label);
     if (el) { el.click(); return true; }
