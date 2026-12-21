@@ -37,6 +37,10 @@ sealed with the household password. The plaintext lives only in the gitignored
 - Develop on the working branch, then fast-forward `main`
   (`git checkout main && git merge --ff-only <branch> && git push origin main`).
   Publishing to `main` is standing permission; opening PRs is not.
+  The household confirmed this again on 2026-12-21: every run, scheduled or
+  interactive, pushes its tested update to `main` itself, without asking first
+  and without leaving it on a branch for someone to approve. A fast-forward
+  push of a commit that passed `SUITE GREEN` is the expected last step.
 - Changing the household password: `open` with the old one, set the new one in the
   environment, start a new session, `seal`. Every device then asks once.
 - Before starting, check that the session has Gmail (and Box) tools and can push this
